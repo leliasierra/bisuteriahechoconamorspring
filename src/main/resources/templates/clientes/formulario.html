@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${esNuevo ? 'Nuevo Cliente' : 'Editar Cliente'}">Formulario Cliente</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">Bisutería Hecha con Amor</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0" th:text="${esNuevo ? 'Nuevo Cliente' : 'Editar Cliente'}">
+                            Formulario
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Formulario de cliente -->
+                        <form th:action="@{/clientes/guardar}" th:object="${cliente}" method="post" autocomplete="off">
+                            <!-- Campo ID oculto (para edición) -->
+                            <input type="hidden" th:field="*{idcliente}" />
+
+                            <!-- Campo Nombre -->
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="nombre" 
+                                       th:field="*{nombre}"
+                                       placeholder="Ingrese el nombre del cliente">
+                            </div>
+
+                            <!-- Campo Correo -->
+                            <div class="mb-3">
+                                <label for="correo" class="form-label">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="correo" 
+                                       th:field="*{correo}"
+                                       placeholder="correo@ejemplo.com">
+                            </div>
+
+                            <!-- Campo Password -->
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Contraseña</label>
+                                <input type="text" class="form-control" id="password" 
+                                       th:field="*{password}"
+                                       placeholder="Ingrese la contraseña">
+                            </div>
+
+                            <!-- Campo Teléfono -->
+                            <div class="mb-3">
+                                <label for="telefono" class="form-label">Teléfono</label>
+                                <input type="text" class="form-control" id="telefono" 
+                                       th:field="*{telefono}"
+                                       placeholder="Ingrese el número de teléfono">
+                            </div>
+
+                            <!-- Botones de acción -->
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    Guardar
+                                </button>
+                                <a th:href="@{/clientes}" class="btn btn-secondary">
+                                    Cancelar
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavfLts+K5f2uvEZ1cT/qMP4M/w/h" crossorigin="anonymous"></script>
+    
+    <script>
+        /**
+         * Valida el formulario antes de enviarlo.
+         * Muestra alertas de JavaScript con los errores encontrados.
+         */
+        function validarFormulario() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            
+            // Validar nombre
+            if (nombre === '') {
+                alert('El nombre es obligatorio');
+                return false;
+            }
+            if (nombre.length < 2 || nombre.length > 100) {
+                alert('El nombre debe tener entre 2 y 100 caracteres');
+                return false;
+            }
+            
+            // Validar correo
+            if (correo === '') {
+                alert('El correo es obligatorio');
+                return false;
+            }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(correo)) {
+                alert('El correo debe tener un formato válido');
+                return false;
+            }
+            
+            // Validar contraseña
+            if (password === '') {
+                alert('La contraseña es obligatoria');
+                return false;
+            }
+            if (password.length < 4 || password.length > 50) {
+                alert('La contraseña debe tener entre 4 y 50 caracteres');
+                return false;
+            }
+            
+            // Validar teléfono
+            if (telefono === '') {
+                alert('El teléfono es obligatorio');
+                return false;
+            }
+            if (!/^\d{7,15}$/.test(telefono)) {
+                alert('El teléfono debe tener entre 7 y 15 dígitos');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Asignar validación al formulario
+        document.querySelector('form').addEventListener('submit', function(e) {
+            if (!validarFormulario()) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
